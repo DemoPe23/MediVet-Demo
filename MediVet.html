@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDIVET Centro Veterinario | Trujillo - Las Quintanas</title>
+  <meta name="description" content="Centro Veterinario MEDIVET en Urb. Las Quintanas, Trujillo. Consultas, cirugía especializada, ecografía, hemogramas y Pet Shop con Brit, Canbo y Pet Nutriscience." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+              800: '#1E40AF',
+              900: '#1E3A8A',
+            },
+            paw: {
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              500: '#22C55E',
+              600: '#16A34A',
+              700: '#15803D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-clinical-100 selection:text-clinical-900 pb-20 md:pb-0">
+
+  <!-- ========================================================= -->
+  <!-- 1. STICKY HEADER NAVIGATION                               -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Custom SVG Logo: MEDIVET + Green Paw -->
+        <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-clinical-50 border border-clinical-100 group-hover:bg-clinical-100 transition-colors">
+            <!-- Medical Cross + Signature Green Paw SVG -->
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="16" y="4" width="8" height="32" rx="3" fill="#1E40AF" opacity="0.14"/>
+              <rect x="4" y="16" width="32" height="8" rx="3" fill="#1E40AF" opacity="0.14"/>
+              <!-- Green Paw Print -->
+              <circle cx="13.5" cy="14" r="3" fill="#16A34A"/>
+              <circle cx="20" cy="10.5" r="3.2" fill="#22C55E"/>
+              <circle cx="26.5" cy="14" r="3" fill="#16A34A"/>
+              <path d="M13 24.5C13 20.5 16.5 17.5 20 17.5C23.5 17.5 27 20.5 27 24.5C27 27.5 24.5 29.5 22 29.5C20.8 29.5 20.4 28.8 20 28.8C19.6 28.8 19.2 29.5 18 29.5C15.5 29.5 13 27.5 13 24.5Z" fill="#1E40AF"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <div class="flex items-center gap-1">
+              <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-clinical-800">MEDIVET</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-paw-500 mb-3" title="Centro Veterinario"></span>
+            </div>
+            <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-slate-500 uppercase mt-0.5">Centro Veterinario</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+          <a href="#servicios" class="hover:text-clinical-700 transition-colors">Servicios</a>
+          <a href="#petshop" class="hover:text-clinical-700 transition-colors">Pet Shop</a>
+          <a href="#agendar" class="hover:text-clinical-700 transition-colors">Agendar Cita</a>
+          <a href="#ubicacion" class="hover:text-clinical-700 transition-colors">Ubicación</a>
+        </nav>
+
+        <!-- Header Actions: Cart + CTA -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Cart Button -->
+          <button
+            id="header-cart-btn"
+            type="button"
+            onclick="openCartDrawer()"
+            class="relative inline-flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-clinical-300 text-slate-700 font-semibold text-sm transition-all shadow-sm"
+            aria-label="Abrir carrito de compras"
+          >
+            <svg class="w-5 h-5 text-clinical-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+            </svg>
+            <span class="hidden sm:inline">Pedido</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold bg-paw-600 text-white transition-transform">0</span>
+          </button>
+
+          <!-- Primary CTA Button -->
+          <a
+            href="#agendar"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-clinical-700 hover:bg-clinical-800 text-white font-semibold text-sm shadow-sm shadow-clinical-700/20 transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+            </svg>
+            Agendar Cita
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- 2. HERO SECTION                                           -->
+    <!-- ========================================================= -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-white via-clinical-50/40 to-slate-50 pt-8 pb-12 sm:pt-14 sm:pb-16">
+      <!-- Subtle decorative background circles -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-clinical-100/50 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-40 -left-24 w-72 h-72 rounded-full bg-paw-100/60 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Trust Badge -->
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-clinical-100 shadow-sm text-xs sm:text-sm font-semibold text-slate-700">
+              <span class="text-amber-500">⭐ 4.5 en Google Maps</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-clinical-800">+130 reseñas</span>
+              <span class="hidden sm:inline text-slate-300">•</span>
+              <span class="text-paw-700">Más de 10 años en Las Quintanas</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-[1.12]">
+              Cuidado veterinario profesional y diagnóstico <span class="text-clinical-700">en un solo lugar</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              Consultas, cirugía especializada, ecografía, hemogramas y alimento premium para tu mascota en <strong class="text-slate-800">Av. Salvador Lara 754, Trujillo</strong>.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <a
+                href="#agendar"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-paw-600 hover:bg-paw-700 text-white font-bold text-base shadow-lg shadow-paw-600/25 transition-all"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.973 9.973 0 004.924 1.298h.004c5.524 0 10.02-4.496 10.02-10.021 0-2.677-1.042-5.193-2.935-7.086A9.954 9.954 0 0012.031 2zm5.829 14.234c-.245.69-1.434 1.318-1.984 1.401-.505.076-1.158.108-1.87-.118-.434-.138-.99-.322-1.701-.629-2.992-1.292-4.946-4.316-5.096-4.516-.15-.2-1.216-1.618-1.216-3.087 0-1.469.77-2.192 1.043-2.491.273-.299.596-.374.795-.374.199 0 .398.002.572.01.184.009.431-.07.674.514.249.598.847 2.067.921 2.217.075.15.125.324.025.524-.1.199-.15.324-.299.498-.15.175-.314.39-.448.524-.149.149-.304.311-.131.61.174.299.774 1.276 1.662 2.067 1.142 1.018 2.104 1.334 2.403 1.484.299.15.473.125.647-.075.175-.199.747-.872.946-1.171.2-.299.399-.249.673-.15.274.1 1.743.822 2.042.971.299.15.498.224.573.349.074.125.074.723-.171 1.413z"/>
+                </svg>
+                Agendar Cita por WhatsApp
+              </a>
+              <a
+                href="#petshop"
+                class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-clinical-50 text-clinical-800 border-2 border-clinical-200 font-bold text-base transition-all"
+              >
+                <svg class="w-5 h-5 text-clinical-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+                </svg>
+                Ver Pet Shop (Brit / Canbo)
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Clinical Showcase Card (Zero external image dependency) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-clinical-900/5 p-6 sm:p-7 overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-clinical-800 via-clinical-600 to-paw-500"></div>
+
+              <div class="flex items-center justify-between mb-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paw-50 text-paw-700 text-xs font-bold border border-paw-200">
+                  <span class="w-2 h-2 rounded-full bg-paw-500 animate-pulse"></span>
+                  Atención con cita previa
+                </span>
+                <span class="text-xs font-semibold text-slate-400">Urb. Las Quintanas</span>
+              </div>
+
+              <!-- Stylized Clinical Visual Header -->
+              <div class="rounded-2xl bg-gradient-to-br from-clinical-800 to-clinical-600 p-5 text-white mb-5">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-clinical-100 text-xs font-semibold uppercase tracking-wider">Equipamiento Propio</p>
+                    <h2 class="font-display font-bold text-lg sm:text-xl leading-snug">Clínica Veterinaria Integral</h2>
+                    <p class="text-xs text-clinical-100/90 mt-0.5">Liderada por el Dr. César y equipo médico</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Highlights Grid -->
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <p class="font-bold text-clinical-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-paw-500"></span> Ecógrafo propio
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">Diagnóstico rápido en consultorio</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <p class="font-bold text-clinical-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-paw-500"></span> Sala de Cirugía
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">Seguimiento seguro y paciente</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <p class="font-bold text-clinical-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-paw-500"></span> Hemogramas
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">Laboratorio clínico veterinario</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <p class="font-bold text-clinical-800 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-paw-500"></span> Pet Shop
+                  </p>
+                  <p class="text-xs text-slate-500 mt-1">Brit, Canbo y Pet Nutriscience</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Info Strip -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-clinical-50 text-clinical-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Horario de Atención</p>
+              <p class="text-sm font-bold text-slate-800">Lun – Sáb: 9:00 AM – 6:30 PM</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-clinical-50 text-clinical-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Ubicación</p>
+              <p class="text-sm font-bold text-slate-800">Av. Salvador Lara 754, Las Quintanas</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-paw-50 text-paw-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Citas y WhatsApp</p>
+              <a href="tel:+51991969624" class="text-sm font-bold text-slate-800 hover:text-clinical-700">991 969 624</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. SERVICES SECTION ("Nuestros Servicios Médicos")        -->
+    <!-- ========================================================= -->
+    <section id="servicios" class="py-14 sm:py-20 bg-white border-t border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-clinical-50 text-clinical-700 text-xs font-bold uppercase tracking-wider mb-3">Atención Especializada</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">Nuestros Servicios Médicos</h2>
+          <p class="text-slate-600 mt-2.5 text-base">
+            Toca cualquier servicio para preseleccionarlo automáticamente en tu solicitud de cita por WhatsApp.
+          </p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Rendered cleanly via JavaScript for maintainability -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. INTERACTIVE PET SHOP ("Pet Shop & Alimento Premium")   -->
+    <!-- ========================================================= -->
+    <section id="petshop" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-paw-50 text-paw-700 text-xs font-bold uppercase tracking-wider mb-3">Marcas Originales en Clínica</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">Pet Shop & Alimento Premium</h2>
+            <p class="text-slate-600 mt-2 text-base">
+              Trabajamos con <strong class="text-slate-800">Brit</strong>, <strong class="text-slate-800">Canbo</strong> y <strong class="text-slate-800">Pet Nutriscience</strong>. Arma tu pedido y consulta stock directo por WhatsApp.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-clinical-300 text-sm font-bold text-clinical-800 shadow-sm transition-all"
+          >
+            <span>Ver mi pedido</span>
+            <span id="section-cart-count" class="px-2 py-0.5 rounded-full bg-clinical-100 text-clinical-800 text-xs">0</span>
+          </button>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Categorías de Pet Shop">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. INTERACTIVE APPOINTMENT SCHEDULER                      -->
+    <!-- ========================================================= -->
+    <section id="agendar" class="py-14 sm:py-20 bg-white border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-clinical-50 text-clinical-700 text-xs font-bold uppercase tracking-wider mb-3">Sin llamadas ni esperas</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">Agenda tu Cita en 30 Segundos</h2>
+          <p class="text-slate-600 mt-2.5 text-base">
+            Completa los datos de tu mascota y se generará un mensaje ordenado listo para enviar a nuestro WhatsApp oficial.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form Column -->
+          <form id="booking-form" class="lg:col-span-7 bg-slate-50 border border-slate-200/90 rounded-3xl p-5 sm:p-7 space-y-5 shadow-sm" onsubmit="handleBookingSubmit(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="owner-name" class="block text-sm font-bold text-slate-700 mb-1.5">Tu nombre *</label>
+                <input
+                  id="owner-name"
+                  type="text"
+                  placeholder="Ej. Carlos Mendoza"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-clinical-600 focus:ring-2 focus:ring-clinical-100 outline-none text-sm transition-all"
+                />
+              </div>
+              <div>
+                <label for="pet-name" class="block text-sm font-bold text-slate-700 mb-1.5">Nombre de tu mascota *</label>
+                <input
+                  id="pet-name"
+                  type="text"
+                  placeholder="Ej. Toby / Michi"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-clinical-600 focus:ring-2 focus:ring-clinical-100 outline-none text-sm transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Pet Type Pills -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-2">Tipo de mascota</label>
+              <div class="grid grid-cols-3 gap-2.5" id="pet-type-group">
+                <button type="button" data-pet-type="Perro 🐶" onclick="selectPetType('Perro 🐶')" class="pet-type-btn py-3 px-3 rounded-xl border-2 border-clinical-600 bg-clinical-50 text-clinical-800 font-bold text-sm transition-all">
+                  Perro 🐶
+                </button>
+                <button type="button" data-pet-type="Gato 🐱" onclick="selectPetType('Gato 🐱')" class="pet-type-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-clinical-300 font-bold text-sm transition-all">
+                  Gato 🐱
+                </button>
+                <button type="button" data-pet-type="Otro 🐾" onclick="selectPetType('Otro 🐾')" class="pet-type-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-clinical-300 font-bold text-sm transition-all">
+                  Otro 🐾
+                </button>
+              </div>
+            </div>
+
+            <!-- Service Dropdown -->
+            <div>
+              <label for="service-select" class="block text-sm font-bold text-slate-700 mb-1.5">Servicio requerido</label>
+              <select
+                id="service-select"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-clinical-600 focus:ring-2 focus:ring-clinical-100 outline-none text-sm font-medium text-slate-800 transition-all"
+              >
+                <option value="Consulta Veterinaria General">Consulta Veterinaria General</option>
+                <option value="Cirugía Especializada">Cirugía Especializada</option>
+                <option value="Ecografía Veterinaria">Ecografía Veterinaria</option>
+                <option value="Laboratorio y Hemogramas">Laboratorio y Hemogramas</option>
+                <option value="Vacunación y Desparasitación">Vacunación y Desparasitación</option>
+                <option value="Baño y Cuidado Preventivo">Baño y Cuidado Preventivo</option>
+              </select>
+            </div>
+
+            <!-- Date & Shift -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="appointment-date" class="block text-sm font-bold text-slate-700 mb-1.5">Fecha deseada</label>
+                <input
+                  id="appointment-date"
+                  type="date"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-clinical-600 focus:ring-2 focus:ring-clinical-100 outline-none text-sm transition-all"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">Turno preferido</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-shift="Mañana (9:00 AM - 12:30 PM)" onclick="selectShift('Mañana (9:00 AM - 12:30 PM)')" class="shift-btn py-2.5 px-2.5 rounded-xl border-2 border-clinical-600 bg-clinical-50 text-clinical-800 text-xs font-bold leading-tight transition-all">
+                    Mañana<br><span class="font-normal text-[11px]">9:00 - 12:30</span>
+                  </button>
+                  <button type="button" data-shift="Tarde (2:30 PM - 6:30 PM)" onclick="selectShift('Tarde (2:30 PM - 6:30 PM)')" class="shift-btn py-2.5 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-clinical-300 text-xs font-bold leading-tight transition-all">
+                    Tarde<br><span class="font-normal text-[11px]">2:30 - 6:30</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Note -->
+            <div>
+              <label for="pet-notes" class="block text-sm font-bold text-slate-700 mb-1.5">Nota o síntoma breve <span class="text-slate-400 font-normal">(opcional)</span></label>
+              <textarea
+                id="pet-notes"
+                rows="2"
+                placeholder="Ej. Le toca su vacuna anual / consulta por revisión general..."
+                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-clinical-600 focus:ring-2 focus:ring-clinical-100 outline-none text-sm transition-all resize-none"
+              ></textarea>
+            </div>
+          </form>
+
+          <!-- Live WhatsApp Preview Column -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="rounded-3xl bg-slate-900 text-white p-5 sm:p-6 shadow-xl">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-paw-600 flex items-center justify-center font-display font-bold text-sm">MV</div>
+                  <div>
+                    <p class="font-bold text-sm">MEDIVET Trujillo</p>
+                    <p class="text-xs text-paw-400 flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-paw-400"></span>
+                      Vista previa en vivo · 991 969 624
+                    </p>
+                  </div>
+                </div>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold">WhatsApp</span>
+              </div>
+
+              <!-- Chat Bubble Preview -->
+              <div class="rounded-2xl rounded-tr-sm bg-[#DCF8C6] text-slate-800 p-4 text-sm leading-relaxed whitespace-pre-line font-normal shadow-inner min-h-[180px]" id="whatsapp-preview">
+                <!-- Dynamically updated by JS -->
+              </div>
+
+              <div class="mt-5 space-y-2.5">
+                <button
+                  type="button"
+                  onclick="sendBookingWhatsApp()"
+                  class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-paw-500 hover:bg-paw-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-paw-500/20 transition-all"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.973 9.973 0 004.924 1.298h.004c5.524 0 10.02-4.496 10.02-10.021 0-2.677-1.042-5.193-2.935-7.086A9.954 9.954 0 0012.031 2zm5.829 14.234c-.245.69-1.434 1.318-1.984 1.401-.505.076-1.158.108-1.87-.118-.434-.138-.99-.322-1.701-.629-2.992-1.292-4.946-4.316-5.096-4.516-.15-.2-1.216-1.618-1.216-3.087 0-1.469.77-2.192 1.043-2.491.273-.299.596-.374.795-.374.199 0 .398.002.572.01.184.009.431-.07.674.514.249.598.847 2.067.921 2.217.075.15.125.324.025.524-.1.199-.15.324-.299.498-.15.175-.314.39-.448.524-.149.149-.304.311-.131.61.174.299.774 1.276 1.662 2.067 1.142 1.018 2.104 1.334 2.403 1.484.299.15.473.125.647-.075.175-.199.747-.872.946-1.171.2-.299.399-.249.673-.15.274.1 1.743.822 2.042.971.299.15.498.224.573.349.074.125.074.723-.171 1.413z"/>
+                  </svg>
+                  Confirmar por WhatsApp
+                </button>
+                <button
+                  type="button"
+                  onclick="copyBookingMessage()"
+                  class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-all"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+                  </svg>
+                  Copiar mensaje
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. LOCATION, HOURS & TRUST SECTION                        -->
+    <!-- ========================================================= -->
+    <section id="ubicacion" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <!-- Patient Testimonials -->
+        <div>
+          <div class="max-w-2xl mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">Respaldo de vecinos en Trujillo</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">Lo que destacan las familias de Las Quintanas</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  "Excelente trato y mucha paciencia del Dr. César con mi perrito. Nos explicó todo el tratamiento paso a paso y con precios justos."
+                </p>
+              </div>
+              <p class="mt-4 text-xs font-bold text-slate-800">— Cliente frecuente · Urb. Las Quintanas</p>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  "Muy buena atención. Tener servicio de ecografía y hemograma ahí mismo nos ahorró muchísimo tiempo para diagnosticar rápido a nuestra mascota."
+                </p>
+              </div>
+              <p class="mt-4 text-xs font-bold text-slate-800">— Reseña verificada en Google Maps</p>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  "Llevamos a nuestra mascota para cirugía y la recuperación fue increíble. Además siempre encontramos su alimento Brit y Canbo disponible."
+                </p>
+              </div>
+              <p class="mt-4 text-xs font-bold text-slate-800">— Familia paciente · Trujillo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location & Hours Card -->
+        <div class="rounded-3xl bg-white border border-slate-200/90 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-clinical-50 text-clinical-700 text-xs font-bold uppercase tracking-wider mb-3">Visítanos</span>
+              <h3 class="font-display font-extrabold text-2xl text-slate-900">Ubicación y Horarios</h3>
+              <p class="text-slate-600 text-sm mt-2">
+                Fácil acceso en plena Av. Salvador Lara, Urbanización Las Quintanas, Trujillo.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-clinical-50 text-clinical-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Dirección</p>
+                  <p class="text-sm text-slate-600">Av. Salvador Lara 754, Urb. Las Quintanas, Trujillo, La Libertad</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-clinical-50 text-clinical-700 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Horarios de Atención</p>
+                  <p class="text-sm text-slate-600"><strong>Lunes a Sábado:</strong> 9:00 AM – 6:30 PM</p>
+                  <p class="text-sm text-slate-500"><strong>Domingos:</strong> Previa coordinación / Consultar por WhatsApp</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a
+                href="https://maps.app.goo.gl/8Ymf6yKcjzHAv9H58"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-clinical-700 hover:bg-clinical-800 text-white font-bold text-sm shadow-sm transition-all"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
+                </svg>
+                Cómo llegar en Google Maps
+              </a>
+              <a
+                href="https://wa.me/51991969624?text=Hola%20MEDIVET%2C%20quisiera%20consultar%20horarios%20y%20disponibilidad."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-paw-50 hover:bg-paw-100 text-paw-700 border border-paw-200 font-bold text-sm transition-all"
+              >
+                Escribir al 991 969 624
+              </a>
+            </div>
+          </div>
+
+          <!-- Stylized Interactive Map Graphic (Zero broken iframes/images) -->
+          <div class="lg:col-span-6 bg-gradient-to-br from-clinical-50 via-blue-50 to-slate-100 p-6 sm:p-8 flex items-center justify-center relative min-h-[280px]">
+            <!-- Subtle Map Grid Lines -->
+            <svg class="absolute inset-0 w-full h-full opacity-40" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#93C5FD" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#mapGrid)" />
+              <!-- Stylized Avenue -->
+              <line x1="0" y1="75%" x2="100%" y2="25%" stroke="#BFDBFE" stroke-width="16"/>
+              <line x1="25%" y1="0" x2="65%" y2="100%" stroke="#DBEAFE" stroke-width="10"/>
+            </svg>
+
+            <div class="relative z-10 text-center max-w-xs">
+              <div class="mx-auto w-16 h-16 rounded-2xl bg-clinical-700 text-white shadow-xl shadow-clinical-700/30 flex items-center justify-center mb-3 animate-bounce">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                </svg>
+              </div>
+              <div class="bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg border border-clinical-100">
+                <p class="font-display font-extrabold text-clinical-800 text-base">MEDIVET Centro Veterinario</p>
+                <p class="text-xs text-slate-600 mt-0.5">Av. Salvador Lara 754 · Las Quintanas</p>
+                <p class="text-[11px] font-semibold text-paw-700 mt-1">⭐ 4.5 (130 reseñas en Maps)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 8. CORPORATE FOOTER                                       -->
+  <!-- ========================================================= -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-left">
+          <p class="font-display font-bold text-white text-lg">Centro Veterinario Medivet S.A.C.</p>
+          <p class="text-xs text-slate-400 mt-1">Av. Salvador Lara 754, Urb. Las Quintanas, Trujillo, Perú · Tel: 991 969 624</p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-800/90 border border-slate-700 text-xs text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-paw-500"></span>
+          <span>Demo interactiva de diseño web · Imágenes y precios referenciales</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 7. STICKY MOBILE BOTTOM BAR                               -->
+  <!-- ========================================================= -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <div class="grid grid-cols-2 gap-2.5">
+      <a
+        href="#agendar"
+        class="inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-clinical-700 text-white font-bold text-sm shadow-sm"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+        </svg>
+        Agendar Cita
+      </a>
+      <a
+        href="https://wa.me/51991969624?text=Hola%20MEDIVET%2C%20quisiera%20hacer%20una%20consulta%20para%20mi%20mascota."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-paw-600 text-white font-bold text-sm shadow-sm"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.973 9.973 0 004.924 1.298h.004c5.524 0 10.02-4.496 10.02-10.021 0-2.677-1.042-5.193-2.935-7.086A9.954 9.954 0 0012.031 2z"/>
+        </svg>
+        WhatsApp Directo
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER CART DRAWER                                    -->
+  <!-- ========================================================= -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <!-- Backdrop -->
+    <div onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- Drawer Panel -->
+    <div class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-slate-900">Tu Pedido Pet Shop</h3>
+          <p class="text-xs text-slate-500">Consulta stock y coordina recojo o delivery por WhatsApp</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCartDrawer()"
+          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
+          aria-label="Cerrar carrito"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-600 font-medium">Total referencial:</span>
+          <span id="cart-total" class="font-display font-extrabold text-lg text-slate-900">S/ 0.00</span>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-snug">
+          * Precios referenciales de demostración. El stock y precio final se confirman directamente con MEDIVET por WhatsApp.
+        </p>
+
+        <button
+          id="cart-whatsapp-btn"
+          type="button"
+          onclick="sendCartWhatsApp()"
+          disabled
+          class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-paw-600 hover:bg-paw-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-sm transition-all shadow-sm"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.973 9.973 0 004.924 1.298h.004c5.524 0 10.02-4.496 10.02-10.021 0-2.677-1.042-5.193-2.935-7.086A9.954 9.954 0 0012.031 2z"/>
+          </svg>
+          Enviar Pedido por WhatsApp
+        </button>
+
+        <button
+          id="cart-clear-btn"
+          type="button"
+          onclick="clearCart()"
+          class="hidden w-full py-2 text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors"
+        >
+          Vaciar pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOAST NOTIFICATION (Replaces alert() cleanly)             -->
+  <!-- ========================================================= -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl border border-slate-700">
+      <span class="w-2 h-2 rounded-full bg-paw-400"></span>
+      <span id="toast-message">Notificación</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC (Vanilla JS, Zero Dependencies)         -->
+  <!-- ========================================================= -->
+  <script>
+    // Clinic WhatsApp number (Peru +51)
+    const CLINIC_WHATSAPP = '51991969624';
+
+    // ---------------------------------------------------------
+    // 1. REAL CLINIC SERVICES DATA
+    // ---------------------------------------------------------
+    const SERVICES = [
+      {
+        title: 'Consulta Veterinaria General',
+        description: 'Evaluación integral, diagnósticos claros y trato paciente liderado por el Dr. César y equipo médico.',
+        tag: 'Atención personalizada',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>`
+      },
+      {
+        title: 'Cirugía Especializada',
+        description: 'Sala quirúrgica equipada dentro de la clínica con protocolos seguros y seguimiento postoperatorio.',
+        tag: 'Sala equipada',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>`
+      },
+      {
+        title: 'Ecografía Veterinaria',
+        description: 'Contamos con equipo ecógrafo propio para diagnósticos por imágenes rápidos, precisos y sin traslados.',
+        tag: 'Equipo propio',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/>`
+      },
+      {
+        title: 'Laboratorio y Hemogramas',
+        description: 'Análisis clínicos veterinarios para detección temprana de infecciones, anemias y controles prequirúrgicos.',
+        tag: 'Resultados rápidos',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>`
+      },
+      {
+        title: 'Vacunación y Desparasitación',
+        description: 'Esquemas completos de inmunización y control antiparasitario interno y externo para cachorros y adultos.',
+        tag: 'Medicina preventiva',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>`
+      },
+      {
+        title: 'Baño y Cuidado Preventivo',
+        description: 'Higiene cuidadosa con shampoos dermatológicos y medicados ideales para pieles sensibles.',
+        tag: 'Cuidado dermatológico',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>`
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. PET SHOP PRODUCTS DATA (REAL BRANDS AT MEDIVET)
+    // ---------------------------------------------------------
+    const CATEGORIES = ['Todos', 'Alimento Perros', 'Alimento Gatos', 'Accesorios & Cuidado'];
+
+    const PRODUCTS = [
+      {
+        id: 'brit-adulto',
+        name: 'Brit Care Adulto',
+        brand: 'BRIT',
+        category: 'Alimento Perros',
+        presentation: 'Bolsa 3 kg · Hipoalergénico',
+        price: 118.00,
+        accent: 'from-blue-600 to-indigo-700',
+        badgeBg: 'bg-blue-50 text-blue-700',
+        type: 'bag'
+      },
+      {
+        id: 'brit-cachorro',
+        name: 'Brit Premium Cachorro',
+        brand: 'BRIT',
+        category: 'Alimento Perros',
+        presentation: 'Bolsa 3 kg · Crecimiento saludable',
+        price: 92.00,
+        accent: 'from-sky-600 to-blue-700',
+        badgeBg: 'bg-sky-50 text-sky-700',
+        type: 'bag'
+      },
+      {
+        id: 'canbo-cordero',
+        name: 'Canbo Cordero y Arroz',
+        brand: 'CANBO',
+        category: 'Alimento Perros',
+        presentation: 'Bolsa 3 kg · Razas medianas/grandes',
+        price: 78.00,
+        accent: 'from-amber-600 to-orange-700',
+        badgeBg: 'bg-amber-50 text-amber-800',
+        type: 'bag'
+      },
+      {
+        id: 'canbo-senior',
+        name: 'Canbo Senior Pollo',
+        brand: 'CANBO',
+        category: 'Alimento Perros',
+        presentation: 'Bolsa 3 kg · Cuidado articular',
+        price: 82.00,
+        accent: 'from-orange-600 to-red-700',
+        badgeBg: 'bg-orange-50 text-orange-800',
+        type: 'bag'
+      },
+      {
+        id: 'pet-nutriscience-gato',
+        name: 'Pet Nutriscience Felino',
+        brand: 'PET NUTRISCIENCE',
+        category: 'Alimento Gatos',
+        presentation: 'Nutrición especializada · Control urinario',
+        price: 95.00,
+        accent: 'from-emerald-600 to-teal-700',
+        badgeBg: 'bg-emerald-50 text-emerald-700',
+        type: 'bag'
+      },
+      {
+        id: 'brit-gato',
+        name: 'Brit Care Gato Esterilizado',
+        brand: 'BRIT',
+        category: 'Alimento Gatos',
+        presentation: 'Bolsa 2 kg · Peso ideal y pelaje sano',
+        price: 88.00,
+        accent: 'from-teal-600 to-cyan-700',
+        badgeBg: 'bg-teal-50 text-teal-700',
+        type: 'bag'
+      },
+      {
+        id: 'cama-acolchada',
+        name: 'Cama Acolchada Premium',
+        brand: 'PET SHOP',
+        category: 'Accesorios & Cuidado',
+        presentation: 'Lavable · Tallas S, M y L disponibles',
+        price: 75.00,
+        accent: 'from-violet-600 to-purple-700',
+        badgeBg: 'bg-violet-50 text-violet-700',
+        type: 'bed'
+      },
+      {
+        id: 'shampoo-medicado',
+        name: 'Shampoo Medicado Derma',
+        brand: 'CUIDADO VET',
+        category: 'Accesorios & Cuidado',
+        presentation: 'Frasco 250 ml · Piel sensible',
+        price: 42.00,
+        accent: 'from-cyan-600 to-blue-700',
+        badgeBg: 'bg-cyan-50 text-cyan-700',
+        type: 'bottle'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. APPLICATION STATE
+    // ---------------------------------------------------------
+    let activeCategory = 'Todos';
+    let cart = []; // Array of { id, qty }
+    let selectedPetType = 'Perro 🐶';
+    let selectedShift = 'Mañana (9:00 AM - 12:30 PM)';
+    let toastTimer = null;
+
+    // ---------------------------------------------------------
+    // 4. RENDER FUNCTIONS
+    // ---------------------------------------------------------
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = SERVICES.map((srv) => `
+        <article class="group rounded-3xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-clinical-300 p-6 flex flex-col justify-between transition-all duration-200 hover:shadow-lg hover:shadow-clinical-900/5">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-clinical-100/80 text-clinical-700 group-hover:bg-clinical-700 group-hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  ${srv.icon}
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600">${srv.tag}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">${srv.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${srv.description}</p>
+          </div>
+          <button
+            type="button"
+            onclick="requestService('${srv.title}')"
+            class="mt-6 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white group-hover:bg-clinical-700 text-clinical-800 group-hover:text-white border border-clinical-200 group-hover:border-clinical-700 font-bold text-sm transition-all"
+          >
+            Solicitar este servicio
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="setCategory('${cat}')"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
+              isActive
+                ? 'bg-clinical-700 text-white shadow-sm shadow-clinical-700/20'
+                : 'bg-white text-slate-600 border border-slate-200 hover:border-clinical-300 hover:text-clinical-700'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getProductArtwork(product) {
+      if (product.type === 'bed') {
+        return `
+          <svg class="w-12 h-12 text-white/95" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.5C3 11.015 5.015 9 7.5 9h9c2.485 0 4.5 2.015 4.5 4.5v2.25A2.25 2.25 0 0118.75 18H5.25A2.25 2.25 0 013 15.75V13.5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 13.5h10.5"/>
+          </svg>
+        `;
+      }
+      if (product.type === 'bottle') {
+        return `
+          <svg class="w-12 h-12 text-white/95" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.75h4.5m-3.75 0v2.25l-2.25 2.25v10.5A1.5 1.5 0 009.75 20.25h4.5a1.5 1.5 0 001.5-1.5V8.25L13.5 6V3.75"/>
+          </svg>
+        `;
+      }
+      // Pet food bag artwork
+      return `
+        <svg class="w-12 h-12 text-white/95" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 7.5l1.5-3h9l1.5 3v11.25A1.75 1.75 0 0116.25 20.5h-8.5A1.75 1.75 0 016 18.75V7.5z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm6.5 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm-3.25-1.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 15.5c.5-.8 1.2-1.25 2-1.25s1.5.45 2 1.25"/>
+        </svg>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = activeCategory === 'Todos'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map((product) => {
+        const inCart = cart.find(item => item.id === product.id);
+        return `
+          <article class="rounded-3xl bg-white border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+            <div>
+              <!-- Styled Product Graphic Header -->
+              <div class="relative h-36 bg-gradient-to-br ${product.accent} p-4 flex flex-col items-center justify-center">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 text-slate-900 text-[10px] font-extrabold tracking-wider uppercase shadow-sm">
+                  ${product.brand}
+                </span>
+                ${getProductArtwork(product)}
+              </div>
+
+              <div class="p-4">
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md ${product.badgeBg} mb-2">
+                  ${product.category}
+                </span>
+                <h3 class="font-display font-bold text-base text-slate-900 leading-snug">${product.name}</h3>
+                <p class="text-xs text-slate-500 mt-1">${product.presentation}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-slate-100 mt-auto">
+              <div>
+                <p class="font-display font-extrabold text-base text-slate-900">S/ ${product.price.toFixed(2)}</p>
+                <p class="text-[10px] text-slate-400 font-medium">Precio referencial</p>
+              </div>
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl ${
+                  inCart
+                    ? 'bg-paw-600 hover:bg-paw-700 text-white'
+                    : 'bg-clinical-50 hover:bg-clinical-700 text-clinical-800 hover:text-white'
+                } font-bold text-xs transition-all"
+              >
+                ${inCart ? `✓ En pedido (${inCart.qty})` : '+ Agregar'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total');
+      const badgeEl = document.getElementById('cart-badge');
+      const sectionCountEl = document.getElementById('section-cart-count');
+      const whatsappBtn = document.getElementById('cart-whatsapp-btn');
+      const clearBtn = document.getElementById('cart-clear-btn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      badgeEl.textContent = totalQty;
+      sectionCountEl.textContent = totalQty;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+              </svg>
+            </div>
+            <p class="font-display font-bold text-slate-800">Tu pedido está vacío</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs">
+              Agrega alimentos Brit, Canbo, Pet Nutriscience o accesorios para consultar stock directo por WhatsApp.
+            </p>
+          </div>
+        `;
+        totalEl.textContent = 'S/ 0.00';
+        whatsappBtn.disabled = true;
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map((item) => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (!product) return '';
+        subtotal += product.price * item.qty;
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold text-clinical-700 uppercase">${product.brand}</span>
+              <h4 class="font-bold text-sm text-slate-900 truncate">${product.name}</h4>
+              <p class="text-xs text-slate-500">S/ ${product.price.toFixed(2)} c/u (ref.)</p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="updateCartQty('${product.id}', -1)"
+                class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-bold flex items-center justify-center"
+                aria-label="Disminuir cantidad"
+              >−</button>
+              <span class="w-5 text-center text-sm font-bold text-slate-900">${item.qty}</span>
+              <button
+                type="button"
+                onclick="updateCartQty('${product.id}', 1)"
+                class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-bold flex items-center justify-center"
+                aria-label="Aumentar cantidad"
+              >+</button>
+              <button
+                type="button"
+                onclick="removeFromCart('${product.id}')"
+                class="ml-1 p-1.5 text-slate-400 hover:text-red-600 transition-colors"
+                aria-label="Eliminar producto"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `S/ ${subtotal.toFixed(2)}`;
+      whatsappBtn.disabled = false;
+      clearBtn.classList.remove('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 5. INTERACTIVE HANDLERS (CART, SERVICES, BOOKING)
+    // ---------------------------------------------------------
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      renderCart();
+      renderProducts();
+      const prod = PRODUCTS.find(p => p.id === productId);
+      showToast(`Agregado: ${prod.name}`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+      renderProducts();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      renderCart();
+      renderProducts();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+      renderProducts();
+      showToast('Pedido vaciado');
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-overlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function sendCartWhatsApp() {
+      if (cart.length === 0) return;
+      let lines = [
+        'Hola *MEDIVET Centro Veterinario* 👋🐾',
+        'Quisiera consultar stock y coordinar el siguiente pedido del Pet Shop:',
+        ''
+      ];
+      let total = 0;
+      cart.forEach(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (p) {
+          total += p.price * item.qty;
+          lines.push(`• ${item.qty}x ${p.name} (${p.presentation})`);
+        }
+      });
+      lines.push('');
+      lines.push(`💰 *Total referencial:* S/ ${total.toFixed(2)}`);
+      lines.push('¿Me confirman disponibilidad por favor?');
+
+      const url = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Pre-select service from service cards and scroll smoothly
+    function requestService(serviceName) {
+      const select = document.getElementById('service-select');
+      select.value = serviceName;
+      updateWhatsAppPreview();
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+      select.classList.add('ring-4', 'ring-clinical-200', 'border-clinical-600');
+      setTimeout(() => {
+        select.classList.remove('ring-4', 'ring-clinical-200', 'border-clinical-600');
+      }, 1400);
+      showToast(`Servicio seleccionado: ${serviceName}`);
+    }
+
+    function selectPetType(type) {
+      selectedPetType = type;
+      document.querySelectorAll('.pet-type-btn').forEach(btn => {
+        const active = btn.dataset.petType === type;
+        btn.className = active
+          ? 'pet-type-btn py-3 px-3 rounded-xl border-2 border-clinical-600 bg-clinical-50 text-clinical-800 font-bold text-sm transition-all'
+          : 'pet-type-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-clinical-300 font-bold text-sm transition-all';
+      });
+      updateWhatsAppPreview();
+    }
+
+    function selectShift(shift) {
+      selectedShift = shift;
+      document.querySelectorAll('.shift-btn').forEach(btn => {
+        const active = btn.dataset.shift === shift;
+        btn.className = active
+          ? 'shift-btn py-2.5 px-2.5 rounded-xl border-2 border-clinical-600 bg-clinical-50 text-clinical-800 text-xs font-bold leading-tight transition-all'
+          : 'shift-btn py-2.5 px-2.5 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-clinical-300 text-xs font-bold leading-tight transition-all';
+      });
+      updateWhatsAppPreview();
+    }
+
+    function formatDateEs(dateStr) {
+      if (!dateStr) return 'Por confirmar';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function buildBookingMessage() {
+      const owner = document.getElementById('owner-name').value.trim() || '[Tu nombre]';
+      const pet = document.getElementById('pet-name').value.trim() || '[Nombre de tu mascota]';
+      const service = document.getElementById('service-select').value;
+      const dateVal = document.getElementById('appointment-date').value;
+      const notes = document.getElementById('pet-notes').value.trim();
+
+      let msg = `Hola *MEDIVET Centro Veterinario* 👋🐾\nQuisiera solicitar una cita:\n\n`;
+      msg += `👤 *Dueño:* ${owner}\n`;
+      msg += `🐾 *Mascota:* ${pet} (${selectedPetType})\n`;
+      msg += `🩺 *Servicio:* ${service}\n`;
+      msg += `📅 *Fecha:* ${formatDateEs(dateVal)}\n`;
+      msg += `⏰ *Turno:* ${selectedShift}`;
+      if (notes) {
+        msg += `\n📝 *Nota:* ${notes}`;
+      }
+      msg += `\n\n¿Tienen disponibilidad en ese horario?`;
+      return msg;
+    }
+
+    function updateWhatsAppPreview() {
+      const previewEl = document.getElementById('whatsapp-preview');
+      previewEl.textContent = buildBookingMessage();
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      sendBookingWhatsApp();
+    }
+
+    function sendBookingWhatsApp() {
+      const ownerInput = document.getElementById('owner-name');
+      const petInput = document.getElementById('pet-name');
+
+      if (!ownerInput.value.trim()) {
+        ownerInput.focus();
+        showToast('Ingresa tu nombre para armar la cita');
+        return;
+      }
+      if (!petInput.value.trim()) {
+        petInput.focus();
+        showToast('Ingresa el nombre de tu mascota');
+        return;
+      }
+
+      const message = buildBookingMessage();
+      const url = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Safe copy-to-clipboard using execCommand (compatible with iFrames)
+    function copyBookingMessage() {
+      const message = buildBookingMessage();
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = message;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+        showToast('Mensaje copiado al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+    }
+
+    // Custom non-blocking toast notification
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-message');
+      msg.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // ---------------------------------------------------------
+    // 6. INITIALIZATION
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default appointment date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const yyyy = tomorrow.getFullYear();
+      const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+      const dd = String(tomorrow.getDate()).padStart(2, '0');
+      document.getElementById('appointment-date').value = `${yyyy}-${mm}-${dd}`;
+
+      // Attach live preview listeners
+      ['owner-name', 'pet-name', 'service-select', 'appointment-date', 'pet-notes'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', updateWhatsAppPreview);
+        el.addEventListener('change', updateWhatsAppPreview);
+      });
+
+      // Initial renders
+      renderServices();
+      renderCategoryTabs();
+      renderProducts();
+      renderCart();
+      updateWhatsAppPreview();
+    });
+  </script>
+</body>
+</html>
